@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nürnberg, meine Favoriten</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#1e211c; --cream:#f5f1e9; --card:#fffcf6; --orange:#ef5a32; --green:#49644b; --line:#dcd5c8; }
+    * { box-sizing:border-box; } html { scroll-behavior:smooth; } body { margin:0; background:var(--cream); color:var(--ink); font-family:"DM Sans",sans-serif; }
+    .hero { min-height:50vh; padding:28px clamp(24px,6vw,90px) 46px; display:flex; flex-direction:column; justify-content:space-between; background:radial-gradient(circle at 82% 15%, #f7bb6b 0, transparent 24%),linear-gradient(128deg,#eac37e,#f6e8cb 52%,#e8dac0); overflow:hidden; position:relative; }
+    .hero:after { content:"N"; font:700 clamp(250px,45vw,570px)/.72 "Playfair Display",serif; color:#e05636; position:absolute; right:-.07em; bottom:-.15em; opacity:.12; pointer-events:none; }
+    nav,.hero-copy,.section-top,.layout { position:relative; z-index:1; } nav { display:flex; justify-content:space-between; align-items:center; font:500 12px "DM Mono",monospace; letter-spacing:.05em; text-transform:uppercase; } .brand { font:700 18px "DM Sans"; letter-spacing:-.06em; text-transform:none; } .brand span { color:var(--orange); }
+    .hero-copy { max-width:760px; margin-top:92px; } h1 { font:600 clamp(53px,8.5vw,118px)/.88 "Playfair Display",serif; letter-spacing:-.055em; margin:0; } h1 em { color:var(--orange); } .intro { max-width:480px; font-size:17px; line-height:1.5; margin:27px 0 0; }
+    .stats { display:flex; gap:28px; margin-top:48px; } .stat { border-left:1px solid var(--ink); padding-left:11px; font:500 11px "DM Mono",monospace; text-transform:uppercase; } .stat strong { display:block; font:600 30px/1 "Playfair Display",serif; margin-bottom:5px; }
+    main { padding:72px clamp(24px,6vw,90px) 90px; } .section-top { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:24px; } h2 { font:600 clamp(34px,4vw,58px)/1 "Playfair Display",serif; letter-spacing:-.045em; margin:0; } .filter { display:flex; gap:8px; flex-wrap:wrap; } button { font:500 12px "DM Mono",monospace; background:transparent; border:1px solid var(--line); padding:9px 13px; cursor:pointer; border-radius:999px; color:var(--ink); } button.active,button:hover { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .layout { display:grid; grid-template-columns:minmax(290px, .8fr) minmax(420px,1.2fr); gap:21px; align-items:stretch; } .places { display:grid; gap:10px; max-height:650px; overflow:auto; padding-right:4px; } .place { width:100%; text-align:left; border-radius:5px; padding:15px 15px 14px; background:var(--card); display:grid; grid-template-columns:40px 1fr auto; gap:12px; align-items:center; transition:transform .2s, box-shadow .2s; } .place:hover,.place.selected { color:var(--ink); background:var(--card); transform:translateX(4px); box-shadow:4px 4px 0 var(--orange); border-color:var(--ink); } .place-number { color:var(--orange); font:500 12px "DM Mono"; } .place h3 { font-size:16px; margin:0 0 4px; letter-spacing:-.02em; } .place p { color:#666a60; font-size:12px; margin:0; } .tag { font:500 10px "DM Mono"; text-transform:uppercase; border-radius:999px; padding:6px 8px; background:#d9e4d5; color:#38513b; } .tag.bar { color:#7b341f; background:#f4d4c9; }
+    #map { min-height:650px; border-radius:6px; border:1px solid var(--ink); overflow:hidden; background:#dce3d4; position:relative; } #map iframe { width:100%; height:100%; min-height:650px; border:0; display:block; } .map-caption { position:absolute; z-index:2; left:14px; bottom:14px; background:var(--card); border:1px solid var(--ink); padding:11px 13px; box-shadow:3px 3px 0 var(--orange); font:500 11px/1.4 "DM Mono"; } .map-caption strong { display:block; font:600 18px "Playfair Display"; margin-bottom:2px; }
+    .note { display:flex; gap:12px; align-items:start; background:#e4eadf; padding:18px; margin-top:21px; font-size:13px; line-height:1.45; } .note b { font:500 12px "DM Mono"; white-space:nowrap; }
+    footer { border-top:1px solid var(--line); padding:25px clamp(24px,6vw,90px); display:flex; justify-content:space-between; gap:18px; color:#5e6259; font:11px "DM Mono"; }
+    @media(max-width:800px){ .hero { min-height:420px; } .hero-copy { margin-top:70px; } .layout { grid-template-columns:1fr; } #map{min-height:480px; order:-1;} .places{max-height:none;} .section-top{align-items:start; flex-direction:column;} footer{flex-direction:column;} }
+  </style>
+</head>
+<body>
+  <header class="hero"><nav><div class="brand">nue.<span>taste</span></div><div>Nürnberg · Lieblingsorte</div></nav><div class="hero-copy"><h1>Eine Karte für<br><em>gute Abende.</em></h1><p class="intro">Acht persönliche Favoriten zwischen Altstadt, Hauptbahnhof und Pegnitz. Zum Essen, Anstoßen und Wiederkommen.</p><div class="stats"><div class="stat"><strong>08</strong>Orte</div><div class="stat"><strong>05</strong>Restaurants</div><div class="stat"><strong>03</strong>Bars</div></div></div></header>
+  <main><div class="section-top"><h2>Deine Auswahl</h2><div class="filter"><button class="active" data-filter="all">Alle Orte</button><button data-filter="restaurant">Restaurants</button><button data-filter="bar">Bars</button></div></div><div class="layout"><section class="places" id="places" aria-label="Favoritenliste"></section><div id="map" aria-label="Karte von Nürnberg"><iframe id="google-map" title="Google-Karte Nürnberg" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=N%C3%BCrnberg&z=14&output=embed"></iframe><div class="map-caption" id="map-caption"><strong>Nürnberg</strong>Wähle einen Favoriten</div></div></div><aside class="note"><b>Hinweis</b><span>Ein Klick auf einen Ort zeigt ihn direkt auf Google Maps. Über „Google Maps ↗“ startest du dort bei Bedarf die Navigation; der Menü-Link bleibt erhalten.</span></aside></main>
+  <footer><span>nue.taste · persönlicher Guide</span><span>Prototyp · Stand August 2026</span></footer>
+  <script>
+    const places = [
+      {n:'OGGI', type:'restaurant', cuisine:'Italienisch', address:'Kleinweidenmühle 5, 90419 Nürnberg', coords:[49.4580,11.0622], link:'https://www.oggi-trattoria.de/', note:'Italienische Trattoria · saisonale Wochenkarte'},
+      {n:'Travolta', type:'restaurant', cuisine:'Italienisch', address:'Adlerstraße 28, 90403 Nürnberg', coords:[49.4490,11.0712], link:'https://www.tonitravolta.de/', note:'Pizza Napoletana, Pasta & Bar'},
+      {n:'dasPaul', type:'restaurant', cuisine:'Mediterran', address:'Kaiserstraße 22, 90403 Nürnberg', coords:[49.4548,11.0769], link:'https://www.daspaul.com/en/nuremberg-restaurant', note:'Mediterrane Küche · Frühstück bis Cocktail'},
+      {n:'Kuhmuhne', type:'restaurant', cuisine:'Burger', address:'Weintraubengasse 2, 90403 Nürnberg', coords:[49.4563,11.0717], link:'https://kuhmuhne-nuernberg.de/', note:'Regionale Burger & hausgemachte Pommes'},
+      {n:'Mộc Quán', type:'restaurant', cuisine:'Vietnamesisch', address:'Innere Laufer Gasse 8, 90403 Nürnberg', coords:[49.4588,11.0823], link:'https://mocquan.de/ordering', note:'Vietnamese Küche, Pho, Currys & Sushi'},
+      {n:'Die rote Bar', type:'bar', cuisine:'Cocktails & Gin', address:'Peter-Vischer-Straße 3, 90403 Nürnberg', coords:[49.4583,11.0694], link:'https://www.dierotebar.net/', note:'Cocktails, Gin & kleine Speisen'},
+      {n:'Skybar', type:'bar', cuisine:'Rooftop & Cocktails', address:'Königstraße 11, 90402 Nürnberg', coords:[49.4511,11.0775], link:'https://www.admiral-filmpalast.de/', note:'Rooftop-Bar im Admiral Kino'},
+      {n:'Motel One Bar', type:'bar', cuisine:'Drinks & Lounge', address:'Bahnhofstraße 18, 90402 Nürnberg', coords:[49.4450,11.0820], link:'https://www.motel-one.com/de/hotels/nuernberg/hotel-nuernberg-city/', note:'One Lounge im Motel One Nürnberg-City'}
+    ];
+    const container=document.querySelector('#places'); const mapFrame=document.querySelector('#google-map'); const mapCaption=document.querySelector('#map-caption'); let current='all';
+    function showOnMap(p){const mapUrl=`https://www.google.com/maps?q=${encodeURIComponent(p.address)}&z=17&output=embed`; mapFrame.src=mapUrl; mapCaption.innerHTML=`<strong>${p.n}</strong>${p.address}`;}
+    function draw(){ container.innerHTML=''; places.forEach((p,i)=>{if(current!=='all'&&p.type!==current)return; const item=document.createElement('button'); item.className='place'; item.innerHTML=`<span class="place-number">0${i+1}</span><span><h3>${p.n}</h3><p>${p.cuisine} · ${p.note}</p></span><span class="tag ${p.type==='bar'?'bar':''}">${p.type==='bar'?'Bar':'Restaurant'}</span>`; item.onclick=()=>{showOnMap(p); document.querySelectorAll('.place').forEach(e=>e.classList.remove('selected'));item.classList.add('selected');}; container.appendChild(item); }); }
+    document.querySelectorAll('[data-filter]').forEach(btn=>btn.onclick=()=>{current=btn.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===btn));draw();}); draw();
+  </script>
+</body>
+</html>
